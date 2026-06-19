@@ -1,25 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Quiz from "./Quiz";
+import QuizContext from "./QuizContext";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+
+    const [score, setScore] = useState(0);
+
+    return (
+        <QuizContext.Provider
+            value={{
+                score,
+                setScore
+            }}
         >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+            <Quiz />
+        </QuizContext.Provider>
+    );
 }
 
 export default App;
